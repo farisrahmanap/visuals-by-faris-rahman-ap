@@ -554,12 +554,6 @@
 .studio-background { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: 65% center; }
 .studio-shade { position: absolute; inset: 0; background: linear-gradient(90deg, var(--background), color-mix(in oklab, var(--background) 87%, transparent) 45%, color-mix(in oklab, var(--background) 12%, transparent)), linear-gradient(0deg, var(--background), transparent 35%); }
 .hero-education { line-height: 1.7; }
-.software-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 12px; max-width: 520px; }
-.software-row li { display: flex; flex-direction: column; align-items: center; gap: 9px; min-width: 0; }
-.software-row img { object-fit: contain; transition: transform .25s ease; }
-.software-row li:hover img { transform: translateY(-3px); }
-.software-row span { font-size: 10px; color: var(--muted-foreground); text-align: center; }
-.capcut-icon { background: var(--foreground); border-radius: 6px; }
 .featured-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
 .featured-card { position: relative; display: block; overflow: hidden; border: 0; border-radius: 0; background: var(--card); transition: border-color .4s ease, transform .6s cubic-bezier(.22, 1, .36, 1); }
 .featured-card img { display: block; width: 100%; height: auto; object-fit: contain; }
@@ -568,11 +562,13 @@
 .featured-card:hover { transform: translateY(-3px); }
 .work-card, .photo-card, .compare { border-radius: 0; }
 .photo-card { border: 0; }
+.featured-section { padding-bottom: 5rem; }
+.service-section { border-block: 1px solid var(--border); }
+.service-section .section-title { max-width: 10ch; }
 a:focus-visible { outline: 2px solid var(--accent-red); outline-offset: 5px; }
 .compare:focus-within { outline: 2px solid var(--accent-red); outline-offset: 3px; }
 .connect-link { min-height: 44px; }
 @media (min-width: 640px) {
-  .software-row { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .featured-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px 24px; }
   .featured-card-1 { grid-column: span 7; }
   .featured-card-2 { grid-column: span 5; margin-top: 5rem; }
@@ -666,8 +662,8 @@ a:focus-visible { outline: 2px solid var(--accent-red); outline-offset: 5px; }
 .portfolio-page .motion-item[data-entered="true"]:is(.photo-card, .work-card, .compare, .featured-card) { transform: none; }
 .portfolio-page .motion-item.quote-line { transform: translateY(18px); transition-duration: 1.2s; }
 .portfolio-page .motion-item.quote-line[data-entered="true"] { transform: none; }
-.portfolio-page .motion-item.section-title { clip-path: inset(0 0 100% 0); transition: clip-path .95s cubic-bezier(.22, 1, .36, 1), opacity .65s ease; }
-.portfolio-page .motion-item.section-title[data-entered="true"] { clip-path: inset(0); }
+.portfolio-page .motion-item.section-title { filter: blur(5px); transition: filter .8s cubic-bezier(.22, 1, .36, 1), opacity .65s ease, transform .8s cubic-bezier(.22, 1, .36, 1); }
+.portfolio-page .motion-item.section-title[data-entered="true"] { filter: none; }
 .portfolio-page .quote-mark[data-entered="true"] { animation: quote-flourish .9s ease both; }
 @keyframes quote-flourish {
   from { opacity: 0; transform: translateY(12px) rotate(-12deg); }
@@ -715,7 +711,7 @@ a:focus-visible { outline: 2px solid var(--accent-red); outline-offset: 5px; }
   position: absolute;
   z-index: 2;
   right: max(1.25rem, calc((100vw - 72rem) / 2));
-  bottom: 2rem;
+  bottom: 5rem;
   display: grid;
   width: 2.75rem;
   height: 2.75rem;
@@ -735,8 +731,18 @@ a:focus-visible { outline: 2px solid var(--accent-red); outline-offset: 5px; }
 .software-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; perspective: 900px; }
 .software-mark { position: relative; display: flex; min-width: 0; min-height: 9.5rem; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; border-bottom: 1px solid var(--border); opacity: 0; transform: translateY(2rem) rotateX(12deg) scale(.94); transform-origin: center bottom; transition: opacity .8s ease, transform .9s cubic-bezier(.22, 1, .36, 1), border-color .35s ease; }
 .software-mark[data-entered="true"] { opacity: 1; transform: none; }
+@supports (animation-timeline: view()) {
+  .software-mark { animation: software-mark-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+}
+@keyframes software-mark-enter {
+  from { opacity: 0; transform: translateY(2rem) rotateX(12deg) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
 .software-mark-art { display: grid; width: 3.25rem; height: 3.25rem; place-items: center; transition: transform .45s cubic-bezier(.22, 1, .36, 1), filter .45s ease; }
 .software-mark-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.software-mark-alight .software-mark-art { width: 5.5rem; }
+.software-mark-alight .software-mark-art img { width: 100%; height: auto; }
+.software-mark:nth-child(6) .software-mark-art { background: var(--foreground); padding: .3rem; }
 .software-mark-name { max-width: 100%; text-align: center; font-size: .625rem; line-height: 1.5; letter-spacing: .12em; color: var(--muted-foreground); text-transform: uppercase; }
 .software-mark-number { position: absolute; top: .8rem; left: .5rem; font-size: .55rem; letter-spacing: .15em; color: var(--accent-red); }
 .hero-tool-cue { transition: color .3s ease; }
@@ -760,6 +766,7 @@ a:focus-visible { outline: 2px solid var(--accent-red); outline-offset: 5px; }
   .software-stage { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 1.5rem; }
   .software-mark { min-height: 12rem; }
   .software-mark-art { width: 4rem; height: 4rem; }
+  .software-mark-alight .software-mark-art { width: 6.5rem; }
   .software-mark-name { font-size: .7rem; }
   .works-editorial-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3.5rem 1.5rem; }
   .work-card-1, .work-card-4 { grid-column: span 7; }
@@ -788,6 +795,7 @@ a:focus-visible { outline: 2px solid var(--accent-red); outline-offset: 5px; }
   .portfolio-page .motion-item,
   .portfolio-page .motion-item[data-entered="true"],
   .portfolio-page .motion-item[data-entered="true"]:hover { opacity: 1; transform: none !important; animation: none !important; transition: none !important; clip-path: none !important; }
-  .software-mark { opacity: 1; transform: none; }
+  .software-mark { opacity: 1; transform: none; animation: none !important; }
+  .portfolio-page .motion-item.section-title { filter: none; }
   .photo-card:hover img { transform: none; }
 }

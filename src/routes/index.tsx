@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Camera, Clapperboard, Facebook, FileDown, Instagram, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import studio from "@/assets/editing-studio.jpg";
-import aboutPortrait from "@/assets/about-portrait-chest-up.png.asset.json";
 import newAboutPortrait from "@/assets/about-faris-badge.png.asset.json";
 import premiere from "@/assets/software-premiere.svg.asset.json";
 import photoshop from "@/assets/software-photoshop.svg.asset.json";
@@ -303,13 +302,13 @@ function Hero() {
         </div>
         <a href="#featured" aria-label="Scroll to featured photography" className="home-scroll-cue"><ArrowDown className="h-5 w-5" /></a>
       </section>
-      <section id="featured" className="bg-background">
+      <section id="featured" className="featured-section bg-background">
         <div className="mx-auto max-w-6xl px-5 pt-10 pb-8">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
           <div className="min-w-0"><p className="eyebrow">A study in light and place</p><h2 className="section-title featured-heading mt-3">Frames from <span className="text-accent-red">the field</span></h2></div>
           <a href="#photos" aria-label="Explore photography" className="text-muted-foreground"><ArrowDown className="h-6 w-6" /></a>
         </div>
-        <div className="featured-grid mt-6">
+        <div className="featured-grid mt-6" aria-label="Featured photography">
           {PHOTOS.filter((_, index) => [5, 8, 2].includes(index)).map((photo, index) => <a href="#photos" key={photo.src} className={`featured-card featured-card-${index + 1}`}><img src={photo.src} alt={photo.alt} loading="lazy" /><span className="featured-caption"><span className="featured-caption-copy"><span className="block text-[10px] tracking-[0.3em] text-accent-red uppercase">Photography · {String(index + 1).padStart(2, "0")}</span><span className="mt-2 block text-sm font-semibold uppercase">{photo.title}</span></span><ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" /></span></a>)}
         </div>
         </div>
@@ -333,7 +332,7 @@ function SectionHead({ index, title, sub }: { index?: string; title: string; sub
 function Services() {
   const reveal = useReveal<HTMLElement>();
   return (
-    <section id="services" ref={reveal.ref} className={`${reveal.className} bg-background px-5 py-28 sm:py-40`}>
+    <section id="services" ref={reveal.ref} className={`${reveal.className} service-section bg-background px-5 py-28 sm:py-40`}>
       <div className="mx-auto max-w-6xl">
         <SectionHead index="04" title="What I Do" sub="A complete visual pipeline — from the shoot to the final grade." />
         <ol>
@@ -554,7 +553,7 @@ function SoftwareShowcase() {
         <SectionHead index="02" title="Tools behind the frame" sub="The software I use across the edit, grade and final image." />
         <ul className="software-stage mt-12 sm:mt-16" aria-label="Creative software">
           {SOFTWARE_TOOLS.map((tool, index) => (
-            <li key={tool.name} className="software-mark" style={{ transitionDelay: `${index * 75}ms` }}>
+            <li key={tool.name} className={`software-mark${tool.name === "Alight Motion" ? " software-mark-alight" : ""}`} style={{ transitionDelay: `${index * 75}ms` }}>
               <div className="software-mark-art">
                 <img src={`${ASSET_HOST}${tool.icon.url}`} alt="" loading="lazy" decoding="async" />
               </div>
