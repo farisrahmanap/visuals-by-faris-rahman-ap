@@ -13,7 +13,7 @@ import resolve from "@/assets/software-resolve.png.asset.json";
 import capcut from "@/assets/software-capcut.svg.asset.json";
 import alightMotion from "@/assets/software-alight-motion.svg.asset.json";
 import carFilm from "@/assets/fim_1_of_car.mp4.asset.json";
-import newFilm from "@/assets/1113.mp4.asset.json";
+import newFilm from "@/assets/1113-compatible.mp4.asset.json";
 
 
 export const Route = createFileRoute("/")({
@@ -308,7 +308,7 @@ function Hero() {
           <div className="min-w-0"><p className="eyebrow">A study in light and place</p><h2 className="section-title featured-heading mt-3">Frames from <span className="text-accent-red">the field</span></h2></div>
           <a href="#photos" aria-label="Explore photography" className="text-muted-foreground"><ArrowDown className="h-6 w-6" /></a>
         </div>
-        <div className="featured-grid mt-6" aria-label="Featured photography">
+        <div className="featured-grid mt-6">
           {PHOTOS.filter((_, index) => [5, 8, 2].includes(index)).map((photo, index) => <a href="#photos" key={photo.src} className={`featured-card featured-card-${index + 1}`}><img src={photo.src} alt={photo.alt} loading="lazy" /><span className="featured-caption"><span className="featured-caption-copy"><span className="block text-[10px] tracking-[0.3em] text-accent-red uppercase">Photography · {String(index + 1).padStart(2, "0")}</span><span className="mt-2 block text-sm font-semibold uppercase">{photo.title}</span></span><ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" /></span></a>)}
         </div>
         </div>

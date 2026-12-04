@@ -16,3 +16,4 @@
 - [x] Redesign the full portfolio into an editorial, motion-led experience while preserving all existing real media and functions.
 - [x] Add an animated showcase for the six existing software logos and authentic Alight Motion artwork.
 - [x] Remove invented client comments and verify responsive layouts, navigation, and comparison sliders; video requests were aborted when browser navigation changed their sources.
+- [x] Transcode the lead film to a broadly supported browser format and verify visible playback on the Home and Works players.
