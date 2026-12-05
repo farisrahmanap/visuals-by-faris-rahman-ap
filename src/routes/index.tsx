@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUpRight, Camera, Clapperboard, Facebook, FileDown, Inst
 import { Button } from "@/components/ui/button";
 import studio from "@/assets/editing-studio.jpg";
 import newAboutPortrait from "@/assets/about-faris-badge.png.asset.json";
+import heroPortrait from "@/assets/about-portrait-chest-up.png.asset.json";
 import premiere from "@/assets/software-premiere.svg.asset.json";
 import photoshop from "@/assets/software-photoshop.svg.asset.json";
 import afterEffects from "@/assets/software-after-effects.svg.asset.json";
@@ -167,7 +168,7 @@ function usePortfolioMotion() {
     const root = ref.current;
     if (!root) return;
     const items = root.querySelectorAll<HTMLElement>(
-      ".section-title, .eyebrow, .featured-card, .work-card, .photo-card, .compare, .service-row, .membership-card, .bio-name, .bio-role, .bio-context > div, #about figure, #about .resume-link, .quote-mark, .quote-line, .quote-sub, .home-hero-content > *, .software-mark",
+      ".section-title, .eyebrow, .featured-card, .work-card, .photo-card, .compare, .service-row, .membership-card, .bio-name, .bio-role, .bio-context > div, #about figure, #about .resume-link, .quote-mark, .quote-line, .quote-sub, .home-hero-content > *, .hero-name-line, .hero-portrait-stage, .software-mark",
     );
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let observer: IntersectionObserver | undefined;
@@ -260,10 +261,7 @@ function Lines({ lines, className = "" }: { lines: string[]; className?: string 
 }
 
 function Hero() {
-  const [activeVideo, setActiveVideo] = useState(0);
-  const [isMuted, setIsMuted] = useState(true);
   const [ready, setReady] = useState(false);
-  const videos = [NEW_FILM_SRC, SECOND_HERO_VIDEO_SRC, HERO_VIDEO_SRC, CAR_FILM_SRC];
   useEffect(() => {
     const t = requestAnimationFrame(() => setReady(true));
     return () => cancelAnimationFrame(t);
@@ -271,36 +269,39 @@ function Hero() {
 
   return (
     <>
-      <section id="home" className={`home-hero relative isolate flex min-h-[100svh] items-center overflow-hidden bg-background px-5 pb-24 pt-32 ${ready ? "is-visible" : ""}`}>
-        <video
-          className="home-background-video"
-          src={videos[activeVideo]}
-          autoPlay
-          muted={isMuted}
-          controls
-          playsInline
-          aria-label="Faris Rahman selected films. Use the playback controls to hear audio."
-          onVolumeChange={(e) => setIsMuted(e.currentTarget.muted)}
-          onEnded={() => setActiveVideo((current) => (current + 1) % videos.length)}
-        />
-        <div className="home-video-shade" aria-hidden="true" />
-        <div className="home-hero-content relative z-10 mx-auto w-full max-w-6xl">
-          <p className="eyebrow">Filmmaker · Video Editor · Photographer</p>
-          <h1 className="display-title mt-6"><Lines lines={["Faris"]} /><Lines lines={["Rahman AP"]} className="text-accent-red" /></h1>
-          <p className="hero-education mt-5 text-xs text-muted-foreground uppercase">Mechanical Engineering · Second Year</p>
-          <p className="mt-5 text-xs font-semibold text-foreground">Shoot. Edit. Grade.</p>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">I capture moments, craft stories and turn ideas into visuals that feel alive.</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Button asChild variant="cinematic" size="lg"><a href="#works"><ArrowUpRight />View My Works</a></Button>
-            <Button asChild variant="outline" size="lg"><a href="#contact">Contact Me</a></Button>
+      <section id="home" className={`home-hero relative isolate overflow-hidden bg-background px-5 ${ready ? "is-visible" : ""}`}>
+        <div className="home-hero-grid mx-auto w-full max-w-6xl">
+          <div className="home-hero-content relative z-10">
+            <p className="eyebrow">Visual storyteller · Digital creative</p>
+            <p className="hero-kicker mt-5">Video editor <span>—</span> photographer <span>—</span> color grader</p>
+            <h1 className="hero-name mt-6" aria-label="Faris Rahman A P">
+              <span className="hero-name-line">Faris</span>
+              <span className="hero-name-line">Rahman <span className="text-accent-red">AP</span></span>
+            </h1>
+            <p className="hero-education mt-5 text-xs text-muted-foreground uppercase">Mechanical Engineering · Second Year · T.K.M. College of Engineering</p>
+            <p className="hero-tagline mt-5">Shoot. Edit. Grade.</p>
+            <p className="hero-intro mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">I capture moments, craft stories and turn ideas into visuals that feel alive.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button asChild variant="cinematic" size="lg"><a href="#works"><ArrowUpRight />View My Works</a></Button>
+              <Button asChild variant="outline" size="lg"><a href="#contact">Contact Me</a></Button>
+            </div>
+            <a href="#software" className="hero-tool-cue mt-8 inline-flex items-center gap-3 text-[10px] tracking-[0.25em] text-foreground uppercase">
+              <span className="hero-tool-cue-line" aria-hidden="true" />
+              The tools behind the frame
+              <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
-          <a href="#software" className="hero-tool-cue mt-8 inline-flex items-center gap-3 text-[10px] tracking-[0.25em] text-foreground uppercase">
-            <span className="hero-tool-cue-line" aria-hidden="true" />
-            The tools behind the frame
-            <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          <figure className="hero-portrait-stage motion-item">
+            <span className="hero-portrait-glow" aria-hidden="true" />
+            <span className="hero-portrait-frame" aria-hidden="true" />
+            <img src={`${ASSET_HOST}${heroPortrait.url}`} alt="Faris Rahman in a light green shirt" className="hero-portrait" fetchPriority="high" />
+            <figcaption>Faris Rahman A P <span>·</span> Kerala, India</figcaption>
+          </figure>
         </div>
-        <a href="#featured" aria-label="Scroll to featured photography" className="home-scroll-cue"><ArrowDown className="h-5 w-5" /></a>
+        <div className="hero-bottom-rail mx-auto max-w-6xl">
+          <span>Mechanical Engineering · T.K.M. College of Engineering</span>
+          <a href="#featured">Explore the portfolio <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" /></a>
+        </div>
       </section>
       <section id="featured" className="featured-section bg-background">
         <div className="mx-auto max-w-6xl px-5 pt-10 pb-8">
