@@ -798,6 +798,7 @@ a:focus-visible { outline: 2px solid var(--accent-red); outline-offset: 5px; }
   .software-mark { opacity: 1; transform: none; animation: none !important; }
   .portfolio-page .motion-item.section-title { filter: none; }
   .photo-card:hover img { transform: none; }
+}
 
 /* Ember-lit portfolio direction, adapted from the supplied reference. */
 .portfolio-page {
