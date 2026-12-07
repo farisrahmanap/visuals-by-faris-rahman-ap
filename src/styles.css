@@ -816,7 +816,7 @@ a:focus-visible { outline: 2px solid var(--accent-red); outline-offset: 5px; }
   content: "";
 }
 .portfolio-page::before {
-  opacity: .46;
+  opacity: .62;
   background-image:
     radial-gradient(circle at 21px 31px, color-mix(in oklab, var(--accent-red) 92%, transparent) 0 1px, transparent 2px),
     radial-gradient(circle at 83px 112px, color-mix(in oklab, var(--foreground) 62%, transparent) 0 1px, transparent 2px),
@@ -828,8 +828,8 @@ a:focus-visible { outline: 2px solid var(--accent-red); outline-offset: 5px; }
 .portfolio-page::after {
   opacity: .75;
   background:
-    radial-gradient(ellipse at 8% 30%, color-mix(in oklab, var(--accent-red) 17%, transparent), transparent 38%),
-    radial-gradient(ellipse at 92% 63%, color-mix(in oklab, var(--crimson) 18%, transparent), transparent 34%);
+    radial-gradient(ellipse at 8% 30%, color-mix(in oklab, var(--accent-red) 34%, transparent), transparent 38%),
+    radial-gradient(ellipse at 92% 63%, color-mix(in oklab, var(--crimson) 26%, transparent), transparent 34%);
   animation: glow-drift 18s ease-in-out infinite alternate;
 }
 .portfolio-page > header,
@@ -1125,5 +1125,4 @@ a:focus-visible { outline: 2px solid var(--accent-red); outline-offset: 5px; }
   .portfolio-page .hero-name-line,
   .portfolio-page .hero-portrait-stage,
   .portfolio-page .photo-card img { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
-}
 }

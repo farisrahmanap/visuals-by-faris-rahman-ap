@@ -17,4 +17,4 @@
 - [x] Add an animated showcase for the six existing software logos and authentic Alight Motion artwork.
 - [x] Remove invented client comments and verify responsive layouts, navigation, and comparison sliders; video requests were aborted when browser navigation changed their sources.
 - [x] Transcode the lead film to a broadly supported browser format and verify visible playback on the Home and Works players.
-- [ ] Rebuild the portfolio opening and shared visual motion to match the supplied red-ember reference while preserving all sections, links, photos, and Works videos.
+- [x] Rebuild the portfolio opening and shared visual motion to match the supplied red-ember reference while preserving all sections, links, photos, and Works videos.
